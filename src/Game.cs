@@ -6,6 +6,7 @@ namespace Scoundrel
     {
         public static void Main()
         {
+            //Starting the GameEngine
             var engine = new Engine();
             engine.Run();
         }

@@ -6,6 +6,7 @@ namespace ScoundrelCS
 {
     public class Table
     {
+        //Variables
         public List<Card> table;
         public List<Card> deadCards;
         public Deck deck;
@@ -13,7 +14,7 @@ namespace ScoundrelCS
         public bool hasRunAway;
         public int attempRunAway;
 
-
+        //Constructor
         public Table(Deck deck)
         {
             this.table = new List<Card>();
@@ -27,6 +28,7 @@ namespace ScoundrelCS
         public void StartGame()
         {
             table.Clear();
+            //Pull the 4 cards of a room
             foreach (var _ in Enumerable.Range(0, 4))
             {
                 Card? card = deck.TakeCard();
@@ -37,6 +39,8 @@ namespace ScoundrelCS
             }
             UpdateCardPositions();
         }
+
+        //Update the card positions relative to the table
         public void UpdateCardPositions()
         {
             for (int i = 0; i < this.table.Count; i++)
@@ -44,6 +48,8 @@ namespace ScoundrelCS
                 this.table[i].position = new Vector2(200 * i + 20, 150);
             }
         }
+
+        //Draw every card of the room
         public void DrawTable()
         {
             foreach (var card in this.table)
@@ -51,6 +57,8 @@ namespace ScoundrelCS
                 card.DrawCard();
             }
         }
+
+        //Creates a new room
         public void NewRoom(int amount)
         {
             this.healUsed = false;
@@ -63,7 +71,7 @@ namespace ScoundrelCS
                 }
             }
             UpdateCardPositions();
-
+            //RunAway logic
             if (this.hasRunAway && this.attempRunAway > 0)
             {
                 this.attempRunAway--;
@@ -85,6 +93,7 @@ namespace ScoundrelCS
             NewRoom(4);
         }
 
+        //This is for reseting the game!
         public void ResetTable()
         {
             this.deck = new Deck();

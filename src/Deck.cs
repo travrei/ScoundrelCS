@@ -2,8 +2,12 @@ namespace ScoundrelCS
 {
     public class Deck
     {
+        //The suits:
         List<string> suits = ["H", "D", "C", "S"];
+        //Every card
         List<string> values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+        //Creating the Decks:
         private List<Card> deck = new List<Card>();
         public List<Card> scoundrelDeck = new List<Card>();
 
@@ -65,15 +69,19 @@ namespace ScoundrelCS
 
         public Card? TakeCard()
         {
+            //Takes the first card of the deck
             if (this.scoundrelDeck.Count > 0)
             {
                 var card = this.scoundrelDeck[0];
                 this.scoundrelDeck.RemoveAt(0);
                 return card;
             }
+            //Return null if the deck is empty - Good for checking the win condition
             return null;
         }
 
+
+        //-Debug-
         public void PrintDeck()
         {
             foreach (var card in this.scoundrelDeck)
