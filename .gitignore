@@ -1,0 +1,15 @@
+# Gitignore for C# and VSCode
+
+## Visual Studio Code
+.vscode/
+
+## Build artifacts
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+## NuGet
+packages/
+*.nupkg
+.nuget/
