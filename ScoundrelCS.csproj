@@ -7,7 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Raylib-cs" Version="7.0.1"/>
-    <PackageReference Include="RayGUI-cs" Version="2.0.5"/>
   </ItemGroup>
   <ItemGroup>
     <Content Include="assets/**/*.*">

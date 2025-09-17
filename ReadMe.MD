@@ -58,4 +58,5 @@ Well this project has none... Fell free to do whataver you want.
 ## Acknowledgments
 - [Raylib](https://www.raylib.com/) for the excellent game development library
 - [Raylib-cs](https://github.com/ChrisDill/Raylib-cs) for C# bindings
+- [Kenney](https://kenney.nl/assets/playing-cards-pack) For the card assets
 - Traditional Scoundrel card game rules

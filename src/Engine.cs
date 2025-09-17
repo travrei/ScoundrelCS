@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using System.Numerics;
 using Raylib_cs;
+using ScoundrelCS.src;
 using static Raylib_cs.Raylib;
 
 namespace ScoundrelCS
@@ -38,19 +39,25 @@ namespace ScoundrelCS
                 { "A", 14 }
             };
 
+        public Dictionary<string, Rectangle> CardAtlas;
         public void Run()
         {
             //Initializing the Widow
             InitWindow(800, 600, "Scoundrel CS");
+            InitAudioDevice();
             SetTargetFPS(60);
             //Creating the table
             Table table = new Table(this.deck);
+
+            CardAtlas = AtlasLoader.LoadCardAtlas("assets/spritesheet/playingCards.xml");
+            Texture2D cardSpritesheet = LoadTexture("assets/spritesheet/playingCards.png");
+            Sound cardSlide = LoadSound("assets/sounds/cardSlide2.ogg");
 
             while (!WindowShouldClose())
             {
                 if (this.gameState == GameState.Playing)
                 {
-                    Update(table);
+                    Update(table, cardSlide);
                 }
                 //If the game is over or we win... This ensure that we can reset
                 else
@@ -61,12 +68,12 @@ namespace ScoundrelCS
                     }
                 }
                 //Draw
-                Draw(table);
+                Draw(cardSpritesheet, table);
             }
-            CleanUp();
+            CleanUp(cardSpritesheet, cardSlide);
         }
 
-        public void Update(Table table)
+        public void Update(Table table, Sound cardSlide)
         {
             //The Check for the mouse
             if (IsMouseButtonPressed(MouseButton.Left))
@@ -78,7 +85,7 @@ namespace ScoundrelCS
                     //Checking if the mouse position collides with the rectangle of the card
                     if (CheckCollisionPointRec(mousePos, card.GetCardRectangle()))
                     {
-                        HandleClickCard(card, table);
+                        HandleClickCard(card, table, cardSlide);
                         break;
                     }
                 }
@@ -105,7 +112,7 @@ namespace ScoundrelCS
                 this.gameState = GameState.Win;
             }
         }
-        public void Draw(Table table)
+        public void Draw(Texture2D spritesheet, Table table)
         {
             BeginDrawing();
             ClearBackground(Color.DarkGreen);
@@ -113,8 +120,8 @@ namespace ScoundrelCS
             switch (this.gameState)
             {
                 case GameState.Playing:
-                    table.DrawTable();
-                    player.DrawWeapon();
+                    table.DrawTable(spritesheet, CardAtlas);
+                    player.DrawWeapon(spritesheet, CardAtlas);
                     player.DrawStatus();
                     if (!table.hasRunAway)
                     {
@@ -136,14 +143,18 @@ namespace ScoundrelCS
         }
 
         //The cleanup process of Raylib. Here goes the unload of textures and audio.
-        public void CleanUp()
+        public void CleanUp(Texture2D cardSpritesheet, Sound cardSound)
         {
+            UnloadTexture(cardSpritesheet);
+            UnloadSound(cardSound);
+            CloseAudioDevice();
             CloseWindow();
         }
 
         //Almost the game Logic.
-        public void HandleClickCard(Card card, Table table)
+        public void HandleClickCard(Card card, Table table, Sound cardSlide)
         {
+
             //Get the card values on the Dictionary
             int card_value;
             CARDVALUES.TryGetValue(card.value, out card_value);
@@ -165,6 +176,7 @@ namespace ScoundrelCS
                     {
                         player.TakeDamage(card_value - danoArma);
                     }
+                    PlaySound(cardSlide);
                     player.hasUsedWeapon = true;
                     player.weapon = card;
                 }
@@ -174,6 +186,7 @@ namespace ScoundrelCS
                     //If the weapon still stronger than the monster - less damage
                     if (danoArma > card_value)
                     {
+                        PlaySound(cardSlide);
                         player.TakeDamage(card_value - danoArma);
                         player.weapon = card;
                     }
@@ -202,6 +215,7 @@ namespace ScoundrelCS
             //Diamonds are our weapon!
             else if (card.suit == "D")
             {
+                PlaySound(cardSlide);
                 player.hasUsedWeapon = false;
                 player.weapon = card;
             }

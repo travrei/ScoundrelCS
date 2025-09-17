@@ -1,5 +1,6 @@
 using System.Numerics;
 using Raylib_cs;
+using ScoundrelCS.src;
 using static Raylib_cs.Raylib;
 
 namespace ScoundrelCS
@@ -53,12 +54,12 @@ namespace ScoundrelCS
             //Console.WriteLine($"The Player has Healed {amount} of Points!");
         }
 
-        public void DrawWeapon()
+        public void DrawWeapon(Texture2D spritesheet, Dictionary<string, Rectangle> atlas)
         {
             if (this.weapon != null)
             {
                 this.weapon.position = new Vector2(GetScreenWidth() / 2 - weapon.size.X / 2, GetScreenHeight() / 2 + 100);
-                this.weapon.DrawCard();
+                this.weapon.DrawCard(spritesheet, atlas);
             }
         }
 

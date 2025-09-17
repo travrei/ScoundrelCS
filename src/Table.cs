@@ -50,11 +50,11 @@ namespace ScoundrelCS
         }
 
         //Draw every card of the room
-        public void DrawTable()
+        public void DrawTable(Texture2D spritesheet, Dictionary<string, Rectangle> atlas)
         {
             foreach (var card in this.table)
             {
-                card.DrawCard();
+                card.DrawCard(spritesheet, atlas);
             }
         }
 
